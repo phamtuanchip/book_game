@@ -9,6 +9,30 @@ summary: "Biến một hình vuông biết chạy thành một trò có luật, 
 
 Sau chương này, bạn viết được bản thiết kế một trang cho một game nhỏ, mô tả được vòng chơi cốt lõi và phân biệt thứ **game biết** với thứ **người chơi nhìn thấy**. Bạn chỉ cần biết biến, hàm và điều kiện; chưa cần vẽ giỏi hay cài engine.
 
+## Nhìn trước: một màn chơi được ghép từ gì?
+
+Tưởng tượng một màn game điện thoại phím bấm: nền là sân gạch, ở giữa có nhân vật chạy, góc trên có điểm. Tạm dừng và chụp **toàn bộ hình mà game vừa vẽ tại thời điểm đó**. Đó là cách hình dung một **khung hình của game** (frame). Ở khung kế tiếp, nền có thể giữ nguyên, nhân vật tiến thêm một chút và điểm chưa đổi.
+
+- **Pixel** là một điểm ảnh. Ví dụ một ô ảnh 16 × 16 có 256 điểm ảnh; không phải điểm nào cũng cần có màu nhìn thấy. Vùng trong suốt cho phép thấy sân phía sau nhân vật.
+- **Sprite** là hình 2D hoặc đối tượng hình ảnh 2D mà game vẽ riêng trong cảnh, chẳng hạn nhân vật, đồng xu hoặc viên đạn. Hãy tưởng tượng một miếng hình dán đặt trên tấm nền. Một sprite có thể chỉ có một ảnh hoặc có nhiều tư thế để tạo chuyển động.
+- **Khung hình của hoạt ảnh sprite** là một ảnh tư thế của riêng đối tượng: chân trái trước, hai chân giữa, rồi chân phải trước. Chỉ đây mới là “ảnh chụp một tư thế”. Nó không phải ảnh chụp cả màn game.
+- **Sprite sheet** gom nhiều ảnh nhỏ vào một tệp, giống một tờ tem. Game chọn ô cần vẽ; trong cùng một khung màn hình, nó có thể lấy một ô cho nhân vật chính và một ô khác cho đối thủ. Không bắt buộc mỗi lần màn hình vẽ lại phải đổi tư thế.
+
+{{fig:frame-va-sprite}}
+
+Một bài J2ME thời điện thoại phím bấm có thể bắt đầu bằng việc vẽ nền, chọn một ô ảnh nhân vật và đặt nó lên màn hình. Ta lấy lại cách học đó, nhưng bài thực hành đầu chỉ dùng Canvas trên web. Các API J2ME cụ thể sẽ xuất hiện sau khi đã hiểu màn hình được tạo ra thế nào.
+
+## Ba câu hỏi khác nhau: chạy ở đâu, nhìn ra sao, chơi thế nào?
+
+| Nấc học | Chạy ở đâu? | Game nhìn và chơi thế nào? |
+| --- | --- | --- |
+| Game web 2D đơn giản | Mở bằng trình duyệt, chưa cài engine. | Hình phẳng, đi theo hai trục; học vẽ, nút bấm và vòng chơi. |
+| Game 2D dạng ứng dụng | Đóng gói để cài trên máy tính hoặc điện thoại; có thể dùng chính game web trong WebView. | Vẫn có thể là game 2D cũ; học thêm đóng gói, điều khiển chạm, lưu và kiểm thử trên thiết bị. |
+| Game 2.5D | Có thể là web hoặc ứng dụng. | Ví dụ lấy sân và camera 3D để tạo chiều sâu nhưng võ sĩ vẫn đánh trên một mặt phẳng. |
+| Game 3D | Có thể là web hoặc ứng dụng. | Ví dụ dựng nhân vật và sân thành mô hình có chiều sâu; camera có thể quan sát từ nhiều góc. Tự do di chuyển tới đâu vẫn do luật chơi quyết định. |
+
+Đây là **thứ tự học**, không phải bốn loại loại trừ nhau. Game 2D có thể chạy trong engine; game 3D cũng có thể chạy trên web. Cài thành app không tự biến game thành 3D. Chương 2 vẫn dùng đúng sân phẳng ở nấc đầu.
+
 ## Câu chuyện: hình vuông chạy được, sao vẫn chưa vui?
 
 Mai làm một hình vuông dịch trái phải khi bấm phím. Chạy rất mượt, nhưng người chơi hỏi: “Rồi làm gì nữa?” Cô đặt một chướng ngại giữa đường, thêm vạch đích và cho phép thử lại ngay nếu chạm vật cản. Chỉ ba thay đổi, nhưng người chơi bắt đầu thử đường khác thay vì nhìn hình vuông chạy qua lại. Thứ tạo nên trò chơi ở đây không phải hình vẽ đẹp mà là **lựa chọn có hậu quả**.

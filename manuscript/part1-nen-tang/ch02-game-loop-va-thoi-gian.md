@@ -9,6 +9,12 @@ summary: "Tách input, mô phỏng và vẽ; đo tốc độ ở 30, 60 và 120 
 
 Bạn sẽ chạy một demo điều khiển bằng phím, phân biệt số lần **vẽ** với số lần **cập nhật luật**, rồi chứng minh bằng test rằng tốc độ mô phỏng không tăng theo FPS.
 
+## Trước hết: khung hình, FPS và nhịp đổi tư thế
+
+Chương 1 gọi **khung hình (frame)** là một lần game tạo hình của cả cảnh. **FPS** là số khung hình mỗi giây: 60 FPS nghĩa là game tạo khoảng 60 khung trong một giây ở ví dụ này. FPS không tự nói nhân vật đi nhanh bao nhiêu, và cũng không phải số ảnh tư thế trong sprite sheet.
+
+Ví dụ: nhân vật có bốn tư thế chạy, đổi tư thế 10 lần mỗi giây, còn game vẽ 60 khung mỗi giây. Trung bình một tư thế xuất hiện trong sáu khung của cả màn. Trong sáu khung đó, **cùng một tư thế** vẫn có thể được vẽ ở sáu vị trí khác nhau. Vì vậy hãy hỏi riêng: mỗi giây game vẽ bao nhiêu lần, hình nhân vật đổi tư thế bao nhiêu lần và nhân vật đi bao xa. Ba con số không cần bằng nhau.
+
 ## Câu chuyện: sao máy nhanh chạy nhanh hơn?
 
 Mai đi 2 pixel mỗi lần vẽ. Trên máy vẽ 30 lần mỗi giây, nhân vật đi 60 pixel; trên máy vẽ 120 lần, nhân vật đi 240 pixel. Người chơi không được lợi thế chỉ vì màn hình nhanh hơn. Vấn đề là “2 pixel mỗi khung” trộn luật chơi với lịch vẽ.
@@ -24,6 +30,12 @@ Mai đi 2 pixel mỗi lần vẽ. Trên máy vẽ 30 lần mỗi giây, nhân v�
 ### Delta time và bước cố định
 
 Đồng hồ của trình duyệt cấp timestamp bằng **mili giây**. Chia cho 1.000 để ra giây. Với 120 px/s và bước 1/60 s, mỗi bước mô phỏng đi 2 px. Nếu trình duyệt chỉ vẽ ở 30 FPS, một lần vẽ có thể có hai bước; ở 120 FPS, có lần vẽ mà chưa cần bước mới. Demo giữ phần thời gian dư trong một bộ tích lũy thay vì bỏ đi. Dùng bước cố định giúp luật dễ kiểm thử; nó không tự bảo đảm game multiplayer đồng bộ tuyệt đối.
+
+## Game loop và game thread có giống nhau không?
+
+**Game loop** là cách tổ chức các việc lặp lại: lấy input, cập nhật trạng thái, gửi việc vẽ. **Game thread** là tên gọi thông dụng cho luồng thực thi phụ trách phần lớn logic game trong một kiến trúc cụ thể. Loop trả lời “việc gì lặp lại?”; thread trả lời “việc đó chạy ở đâu?”. Có loop không đồng nghĩa phải tạo thread mới; cách gọi và trách nhiệm chính xác còn tùy engine.
+
+Trong demo Canvas này, trình duyệt gọi hàm `frame` theo lịch `requestAnimationFrame` trên luồng chính của trang. Hàm trả quyền lại sau mỗi lượt để trình duyệt xử lý đầu vào và công việc khác. Nếu đặt một vòng `while (true)` dài và không nhường quyền tại đây, trang có thể mất phản hồi; đó không phải cách làm loop của demo. Trong game cài đặt dùng engine, engine thường có sẵn vòng đời; code của ta được gọi vào các bước như update hoặc bước vật lý, và engine có thể phân việc render, âm thanh hay tải tài sản sang luồng khác. Chưa cần tự chia luồng ở bài này. Khi game bắt đầu giật, cũng đừng vội thêm thread: trước tiên xác định phần nào đang chiếm thời gian.
 
 ## Ví dụ chạy được: mở và nhìn từng bước
 
