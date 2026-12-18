@@ -20,6 +20,12 @@ const BOOK_TITLE = `${meta.title} — ${meta.subtitle}`;
 
 const LANG_NAME = { cs: 'C#', rust: 'Rust', toml: 'TOML', bash: 'Dòng lệnh', sh: 'Dòng lệnh', powershell: 'PowerShell', text: '', c: 'C', cpp: 'C++', java: 'Java', go: 'Go', python: 'Python', wgsl: 'WGSL', js: 'JavaScript', javascript: 'JavaScript', cu: 'CUDA C++', html: 'HTML', json: 'JSON', yaml: 'YAML', asm: 'Hợp ngữ', markdown: 'Markdown' };
 const md = new MarkdownIt({ html: true, linkify: true });
+md.renderer.rules.link_open = (tokens, i, options, env, renderer) => {
+  const token = tokens[i];
+  const href = token.attrGet('href') || '';
+  if (/^[a-z0-9-]+\.md(?:#.*)?$/i.test(href)) token.attrSet('href', href.replace(/\.md(?=#|$)/i, '.html'));
+  return renderer.renderToken(tokens, i, options);
+};
 function highlightCode(str, lang) {
   const l = ({ toml: 'ini', wgsl: 'rust', cu: 'cpp', sh: 'bash', asm: 'x86asm' })[lang] || lang;
   return l && l !== 'text' && hljs.getLanguage(l) ? hljs.highlight(str, { language: l }).value : md.utils.escapeHtml(str);

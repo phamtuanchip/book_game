@@ -3,7 +3,7 @@ title: "Mục lục chi tiết (bản nháp)"
 ---
 # Mục lục chi tiết
 
-Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.html) (trên GitHub: xem file Markdown cùng thư mục).
+Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.md).
 
 ## Phần I — Hiểu game trước khi mở engine
 
@@ -12,7 +12,7 @@ title: "Mục lục chi tiết (bản nháp)"
 3. **Tọa độ, vector và camera.** Vị trí, hướng, vận tốc, tọa độ thế giới/màn hình. Bài làm: camera đi theo mà HUD đứng yên.
 4. **Chơi được trước khi đẹp.** Vòng chơi khởi động → chơi → thắng/thua → chơi lại. Bài làm: prototype ô vuông bằng Canvas và JavaScript, chưa cần cài engine.
 
-Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.html) (trên GitHub: xem file Markdown cùng thư mục).
+Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.md).
 
 ## Phần II — Sprite, J2ME và game 2D đầu tiên
 
@@ -22,7 +22,7 @@ title: "Mục lục chi tiết (bản nháp)"
 8. **Map, va chạm và camera.** Tilemap, AABB, trigger, lớp va chạm; thử một lỗi xuyên vật thể. Bài làm: thêm sàn và một cửa kiểm tra thắng.
 9. **Làm thành game 2D.** Menu, HUD, âm thanh, lưu điểm, nút chạm và màn nhỏ. Kết phần: một bản web có thể chơi và kiểm thử.
 
-Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.html) (trên GitHub: xem file Markdown cùng thư mục).
+Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.md).
 
 ## Phần III — Làm quen Unity và cầu nối 2.5D
 
@@ -31,7 +31,7 @@ title: "Mục lục chi tiết (bản nháp)"
 12. **Đưa game 2D vào engine.** Import/slice sprite, SpriteRenderer, Animator, Rigidbody2D/Collider2D; bài làm: chuyển một màn khỏi Canvas mà luật chơi giữ nguyên.
 13. **2.5D: cái gì thật sự là 3D?** Nền 3D, sprite hoặc model, camera trực giao/phối cảnh, ánh sáng, khóa mặt phẳng di chuyển. Bài làm: một sân nhìn có chiều sâu nhưng chỉ chơi theo hai trục.
 
-Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.html) (trên GitHub: xem file Markdown cùng thư mục).
+Đọc trước: [Ai làm gì trong một game studio?](02-vai-tro-game-studio.md).
 
 ## Phần IV — Blender và đường đi của tài sản 3D
 
