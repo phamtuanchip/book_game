@@ -1,0 +1,19 @@
+{
+  "name": "book_game",
+  "version": "0.1.0-draft",
+  "private": true,
+  "description": "Vietnamese game programming book",
+  "scripts": {
+    "check": "node tools/build.js check",
+    "build:html": "node tools/build.js html",
+    "build:pdf": "node tools/build.js pdf",
+    "build": "node tools/build.js all"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "highlight.js": "^11.9.0",
+    "markdown-it": "^14.1.0"
+  }
+}
