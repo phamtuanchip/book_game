@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game loop — demo chương 2</title>
+<style>
+body { background: #122034; color: #f4fafb; font: 1rem system-ui; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+canvas { background: #243950; width: 100%; height: auto; display: block; border: 1px solid #829bb2; }
+</style>
+<main>
+<h1>Giữ phím để di chuyển</h1>
+<p>← / A sang trái. → / D sang phải. Thả phím để dừng.</p>
+<canvas id="arena" width="600" height="180" aria-label="Một ô vuông di chuyển ngang">Trình duyệt không hỗ trợ Canvas.</canvas>
+</main>
+<script src="loop.js"></script>
+<script>
+const canvas = document.querySelector('#arena');
+const ctx = canvas.getContext('2d');
+const input = new Set();
+const controlKeys = new Set(['ArrowLeft', 'ArrowRight', 'KeyA', 'KeyD']);
+const state = {x: 20, accumulator: 0};
+const size = 26;
+let last = null;
+addEventListener('keydown', (e) => {
+  if (!controlKeys.has(e.code)) return;
+  e.preventDefault();
+  input.add(e.code);
+});
+addEventListener('keyup', (e) => input.delete(e.code));
+function clearControls() {
+  input.clear();
+  last = null;
+  state.accumulator = 0;
+}
+addEventListener('blur', clearControls);
+document.addEventListener('visibilitychange', clearControls);
+function frame(now) {
+  if (last === null) last = now;
+  const right = Number(input.has('ArrowRight') || input.has('KeyD'));
+  const left = Number(input.has('ArrowLeft') || input.has('KeyA'));
+  GameLoop.tick(state, right - left, (now - last) / 1000, canvas.width, size);
+  last = now;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#4ee3cb';
+  ctx.fillRect(state.x, (canvas.height - size) / 2, size, size);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</html>

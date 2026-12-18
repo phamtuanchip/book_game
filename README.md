@@ -5,6 +5,8 @@ Sách tiếng Việt cho người **đã biết lập trình nhưng chưa từng
 - [Mục lục chi tiết và lộ trình thực hành](manuscript/00-front-matter/01-muc-luc.md)
 - [Mẫu chương và quy chuẩn ảnh từng bước](prompts/chapter-template.md)
 - [Định hướng nghề trong game studio](manuscript/00-front-matter/02-vai-tro-game-studio.md)
+- [Chương 1: Một game là gì?](manuscript/part1-nen-tang/ch01-mot-game-la-gi.md)
+- [Chương 2: Game loop và thời gian](manuscript/part1-nen-tang/ch02-game-loop-va-thoi-gian.md)
 - [Lời mở đầu](manuscript/00-front-matter/00-loi-tua.md)
 
 **Trạng thái:** bản nháp mục lục, chưa phải sách hoàn chỉnh. Unity/C# là đường thực hành chính; Unreal/Blueprint là đường thay thế cho dự án 3D. Không cần học cả hai cùng lúc.
