@@ -37,7 +37,7 @@ md.renderer.rules.fence = (tokens, i) => {
   const compiler = lang === 'text' && /^(error|warning)(\[E\d+\])?:/m.test(str);
   const out = info.includes('out');
   let label = '', cls = 'code';
-  if (file) label = `<a href="${REPO}/blob/main/${file}">${file}</a>`;
+  if (file) label = `<a href="${REPO}/blob/${REF}/${file}">${file}</a>`;
   else if (out) { label = 'Kết quả chạy'; cls += ' code-out'; }
   else if (compiler) { label = 'Trình biên dịch trả lời'; cls += ' code-err'; }
   else label = LANG_NAME[lang] ?? lang;
@@ -110,14 +110,15 @@ function loadChapters() {
 
 const PART_NAMES = {
   '00-front-matter': 'Mở đầu',
-  'part1-nen-tang': 'Phần 1 — Nền tảng',
-  'part2-trung-cap': 'Phần 2 — Trung cấp',
-  'part3-nang-cao': 'Phần 3 — Nâng cao',
-  'part4-du-an-thuc-te': 'Phần 4 — Dự án thực tế: chuyển sang Rust',
-  'part5-gpu': 'Phần 5 — Rust và GPU',
-  'part6-phu-luc': 'Phần 6 — Phụ lục',
+  'part1-nen-tang': 'Phần 1 – Nền tảng',
+  'part2-game-2d': 'Phần 2 – Sprite, J2ME và game 2D',
+  'part3-unity-2d-25d': 'Phần 3 – Unity và sân đấu 2.5D',
+  'part4-blender': 'Phần 4 – Tài sản 3D trong Blender',
+  'part5-engine-3d': 'Phần 5 – Làm game bằng Unity hoặc Unreal',
+  'part6-phu-luc': 'Phụ lục',
 };
 const VERSION = process.env.BOOK_VERSION || meta.version || 'dev';
+const REF = process.env.BOOK_REF || 'main';
 const PDF_URL = `${REPO}/releases/latest/download/lap-trinh-game.pdf`;
 
 // Chen ma nguon that tu code/ vao sach:
@@ -248,7 +249,7 @@ function sidebar(chapters, active) {
     for (const c of list) h += `<li><a${c.href === active ? ' class="active" aria-current="page"' : ''} href="${c.href}">${c.num ? `<span class="n">${c.num}</span>` : '<span class="n"></span>'}<span>${inlineTitle(shortTitle(c))}</span></a></li>`;
     h += '</ul></details>';
   }
-  return h + `<p class="side-links"><a href="${PDF_URL}">Tải bản PDF</a><a href="${REPO}/tree/main/code">Code mẫu trên GitHub</a></p></nav></aside>`;
+  return h + `<p class="side-links"><a href="${REPO}/tree/${REF}/code">Code mẫu trên GitHub</a></p></nav></aside>`;
 }
 const inlineTitle = (t) => md.renderInline(t);
 
@@ -268,7 +269,7 @@ function opener(c, mins) {
   const label = c.num ? `Chương ${c.num}` : c.intro ? (PART_NAMES[c.part] || '').split(' — ')[0] : '';
   const title = c.intro ? c.title.replace(/^Phần \d+\s*—\s*/, '') : c.title;
   const seed = c.num || (c.intro ? 40 + Number(c.part.match(/\d+/)[0]) : 33);
-  return `<header class="opener${c.intro ? ' opener-part' : ''}">${rosette(seed)}<div class="opener-in">${label ? `<p class="opener-no">${label}</p>` : ''}<h1>${inlineTitle(title)}</h1>${c.fm.summary ? `<p class="opener-sum">${inlineTitle(c.fm.summary)}</p>` : ''}${mins ? `<p class="opener-meta">Đọc khoảng ${mins} phút${c.fm.code ? `, <a href="${REPO}/tree/main/${c.fm.code}">mở code của chương</a>` : ''}</p>` : ''}</div></header>`;
+  return `<header class="opener${c.intro ? ' opener-part' : ''}">${rosette(seed)}<div class="opener-in">${label ? `<p class="opener-no">${label}</p>` : ''}<h1>${inlineTitle(title)}</h1>${c.fm.summary ? `<p class="opener-sum">${inlineTitle(c.fm.summary)}</p>` : ''}${mins ? `<p class="opener-meta">Đọc khoảng ${mins} phút${c.fm.code ? `, <a href="${REPO}/tree/${REF}/${c.fm.code}">mở code của chương</a>` : ''}</p>` : ''}</div></header>`;
 }
 
 function buildHtml() {
@@ -304,7 +305,7 @@ function buildHtml() {
 }
 
 function cover() {
-  return `<div class="cover">${rosette(32, { curves: 13 })}<div class="cover-in"><p class="cover-title">${meta.title}</p><p class="cover-sub">${meta.subtitle}</p><p class="cover-author">${meta.author}</p></div></div>`;
+  return `<div class="cover">${rosette(32, { curves: 13 })}<div class="cover-in"><p class="cover-title">${meta.title}</p><p class="cover-sub">${meta.subtitle}</p><p class="cover-author">${meta.author || ''}</p></div></div>`;
 }
 
 function home(chapters) {
