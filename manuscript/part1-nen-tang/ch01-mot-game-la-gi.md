@@ -9,6 +9,13 @@ summary: "Biến một hình vuông biết chạy thành một trò có luật, 
 
 Sau chương này, bạn viết được bản thiết kế một trang cho một game nhỏ, mô tả được vòng chơi cốt lõi và phân biệt thứ **game biết** với thứ **người chơi nhìn thấy**. Bạn chỉ cần biết biến, hàm và điều kiện; chưa cần vẽ giỏi hay cài engine.
 
+## Ba cách gọi một game
+
+- **Theo hình thức hoặc nền tảng:** trò chơi bàn (board game); game web; game cài trên điện thoại, máy tính hoặc console.
+- **Theo cách dựng:** 2D; 2.5D (ví dụ sprite 2D trong sân 3D); 3D.
+- **Theo cách chơi:** hành động, đối kháng, bắn súng, đi cảnh, phiêu lưu, nhập vai, giải đố, chiến thuật, chiến lược, mô phỏng, xây dựng và quản lý, đua xe, thể thao, sinh tồn, nhịp điệu, thẻ bài.
+
+Ví dụ: một game có thể vừa chạy trên web, vừa dựng 2D, vừa thuộc thể loại đối kháng.
 ## Nhìn trước: một màn chơi được ghép từ gì?
 
 Tưởng tượng một màn game điện thoại phím bấm: nền là sân gạch, ở giữa có nhân vật chạy, góc trên có điểm. Tạm dừng và chụp **toàn bộ hình mà game vừa vẽ tại thời điểm đó**. Đó là cách hình dung một **khung hình của game** (frame). Ở khung kế tiếp, nền có thể giữ nguyên, nhân vật tiến thêm một chút và điểm chưa đổi.
