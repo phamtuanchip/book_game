@@ -1,5 +1,7 @@
 # Tôi đi làm game
 
+[Đọc online](https://phamtuanchip.github.io/book_game/) · [Tải PDF](https://phamtuanchip.github.io/book_game/toi-di-lam-game.pdf)
+
 Sách tiếng Việt cho người **đã biết lập trình nhưng chưa từng làm game**. Từ game loop và sprite thời J2ME đến một prototype 3D chạy được bằng Unity hoặc Unreal.
 
 - [Mục lục chi tiết và lộ trình thực hành](manuscript/00-front-matter/01-muc-luc.md)

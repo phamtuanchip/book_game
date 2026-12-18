@@ -4,6 +4,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const { execFileSync } = require('child_process');
 const MarkdownIt = require('markdown-it');
 const hljs = require('highlight.js');
@@ -119,7 +120,7 @@ const PART_NAMES = {
 };
 const VERSION = process.env.BOOK_VERSION || meta.version || 'dev';
 const REF = process.env.BOOK_REF || 'main';
-const PDF_URL = `${REPO}/releases/latest/download/lap-trinh-game.pdf`;
+const PDF_URL = 'toi-di-lam-game.pdf';
 
 // Chen ma nguon that tu code/ vao sach:
 //   {{bin:chapter-04/ownership}}  -> code/chapter-04/src/bin/ownership.rs
@@ -322,7 +323,7 @@ function home(chapters) {
     toc += `<li><a href="${c.href}"><span class="n">${c.num || ''}</span><span class="t">${inlineTitle(c.title)}${c.fm.summary ? `<small>${inlineTitle(c.fm.summary)}</small>` : ''}</span><span class="m">${c.mins} phút</span></a></li>`;
   }
   toc += '</ol></section>';
-  return `<section class="hero">${cover()}<div class="hero-text"><h1>${meta.title}</h1><p class="lead">${meta.description}</p><p class="hero-act"><a class="btn" data-continue href="${first.href}">Bắt đầu đọc</a></p><p class="hero-note">${chapters.filter((c) => c.num).length} chương, khoảng ${Math.round(total / 60)} giờ đọc. Phiên bản ${VERSION} (bản nháp).</p></div></section>${FIGURES['ban-do-sach'] ? `<div class="home-fig">${figureHtml('ban-do-sach', '')}</div>` : ''}<div class="home-toc">${toc}</div>`;
+  return `<section class="hero">${cover()}<div class="hero-text"><h1>${meta.title}</h1><p class="lead">${meta.description}</p><p class="hero-act"><a class="btn" data-continue href="${first.href}">Bắt đầu đọc</a><a class="btn btn-line" href="${PDF_URL}" download>Tải bản PDF</a></p><p class="hero-note">${chapters.filter((c) => c.num).length} chương, khoảng ${Math.round(total / 60)} giờ đọc. Phiên bản ${VERSION} (bản nháp).</p></div></section>${FIGURES['ban-do-sach'] ? `<div class="home-fig">${figureHtml('ban-do-sach', '')}</div>` : ''}<div class="home-toc">${toc}</div>`;
 }
 
 // Font đi kèm sách (OFL): Literata cho thân bài, Be Vietnam Pro cho tiêu đề, JetBrains Mono cho code.
@@ -387,7 +388,7 @@ function buildPdf() {
   execFileSync(findChrome(), [
     '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--generate-pdf-document-outline',
     `--print-to-pdf=${pdf}`, '--virtual-time-budget=20000', '--allow-file-access-from-files',
-    'file:///' + htmlFile.replace(/\\/g, '/'),
+    pathToFileURL(htmlFile).href,
   ], { stdio: 'ignore' });
   console.log(`PDF: ${path.relative(ROOT, pdf)} (${(fs.statSync(pdf).size / 1024).toFixed(0)} KB)`);
 }
