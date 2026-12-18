@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="24" viewBox="0 0 72 24">
+<defs><g id="body"><path fill="#152b3b" d="M5 3h14v16H5z"/><path fill="#57ead2" d="M6 4h12v12H6z"/><path fill="#0c3d57" d="M7 7h10v5H7z"/><path fill="#fff3a2" d="M8 8h2v2H8zm5 0h2v2h-2z"/><path fill="#229daa" d="M8 13h8v3H8z"/></g></defs>
+<g><use href="#body"/><path fill="#c6fff1" d="M5 18h6v4H5zm8 0h6v4h-6z"/></g>
+<g transform="translate(24)"><use href="#body"/><path fill="#c6fff1" d="M4 18h7v4H4zm9 0h5v2h-5z"/></g>
+<g transform="translate(48)"><use href="#body"/><path fill="#c6fff1" d="M6 18h5v2H6zm7 0h7v4h-7z"/></g></svg>

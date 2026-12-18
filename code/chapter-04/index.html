@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trạm đèn · Mẫu Canvas</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif}body{margin:0;background:#161c2e;color:#f2f5ff}main{max-width:690px;margin:auto;padding:14px}h1{margin:.2em 0}
+.stage{position:relative;width:100%;aspect-ratio:8/5;background:#161d2a;border:1px solid #60708f;border-radius:10px;overflow:hidden}
+canvas{width:100%;height:100%;display:block}.hud{position:absolute;top:8px;left:8px;z-index:1;margin:0;padding:5px 9px;background:#10192feb;border-radius:5px;color:#f6f4ed;font-size:.9rem}
+.panel{min-height:72px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.panel p{margin:.35em 0;flex:1 0 180px}
+button{font:inherit;background:#273c5c;color:#fff;border:1px solid #788bad;padding:8px 12px;border-radius:5px;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid #ffe095;outline-offset:2px}.pad{display:grid;grid-template-columns:repeat(3,52px);gap:4px;width:max-content;touch-action:none}.pad button[data-dir=up]{grid-column:2}.pad button[data-dir=left]{grid-column:1}.pad button[aria-pressed=true]{background:#4e719f}
+</style>
+</head>
+<body><main>
+<h1>Trạm đèn</h1>
+<p>Nhặt 3 pin vàng rồi tới cửa bên phải trong 24 giây. Né các khối đỏ có vạch trắng.</p>
+<div class="stage">
+  <canvas id="scene" width="480" height="300" aria-label="Sân chơi hai chiều"></canvas>
+  <p id="hud" class="hud">Pin 0/3 · 24 giây</p>
+</div>
+<section class="panel" aria-label="Trạng thái và điều khiển">
+  <p id="status" role="status">Sẵn sàng. Nhấn Bắt đầu để chơi.</p>
+  <button id="start" type="button">Bắt đầu</button>
+</section>
+<div class="pad" aria-label="Nút di chuyển cảm ứng">
+  <button type="button" data-dir="up" aria-label="Lên" aria-pressed="false">▲</button>
+  <button type="button" data-dir="left" aria-label="Trái" aria-pressed="false">◀</button>
+  <button type="button" data-dir="down" aria-label="Xuống" aria-pressed="false">▼</button>
+  <button type="button" data-dir="right" aria-label="Phải" aria-pressed="false">▶</button>
+</div>
+<p>Bàn phím: W A S D hoặc các phím mũi tên. R: chơi lại khi đã có kết quả.</p>
+</main><script src="game.js"></script><script src="play.js"></script></body></html>

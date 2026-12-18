@@ -1,4 +1,5 @@
 ---
+intro: true
 title: "Phụ lục tra nhanh"
 ---
 # Phụ lục tra nhanh

@@ -1,4 +1,4 @@
-# Lập trình game từ đầu
+# Tôi đi làm game
 
 Sách tiếng Việt cho người **đã biết lập trình nhưng chưa từng làm game**. Từ game loop và sprite thời J2ME đến một prototype 3D chạy được bằng Unity hoặc Unreal.
 

@@ -1,0 +1,10 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qua sân · Ba mảnh sáng</title>
+<style>
+body{font:1rem/1.5 system-ui;background:#0e1b2d;color:#f1f6ff;margin:0}main{max-width:40rem;padding:1rem;margin:auto}h1{line-height:1.12;margin-bottom:.7rem}#hud{display:flex;gap:1rem;flex-wrap:wrap}canvas{display:block;width:100%;height:auto;background:#13273b;border:1px solid #7ba9bd;box-sizing:border-box}button{font:inherit;background:#24445d;border:1px solid #91ccda;color:#fff;padding:.5rem .75rem;margin:.2rem;min-height:44px;min-width:44px;border-radius:.4rem}button:focus-visible{outline:3px solid #ffe278}#pad{display:flex;flex-wrap:wrap;justify-content:center;margin-top:.35rem}#pad button{touch-action:none;user-select:none}#status{min-height:1.5em}
+</style>
+<main><h1>Qua sân · Ba mảnh sáng</h1><p>Đi bằng phím mũi tên, WASD hoặc các nút bên dưới. Nhặt đủ ba mảnh rồi đến cửa.</p>
+<p id="hud"><span id="count"></span><span id="time"></span><span id="record"></span></p><canvas id="scene" width="384" height="256" aria-label="Sân chơi gồm tường, ba mảnh sáng và cửa"></canvas>
+<div id="pad" aria-label="Điều khiển cảm ứng" role="group"><button data-dir="up" aria-label="Lên">↑</button><button data-dir="left" aria-label="Trái">←</button><button data-dir="down" aria-label="Xuống">↓</button><button data-dir="right" aria-label="Phải">→</button></div>
+<p id="status" role="status">Nhấn Bắt đầu để chơi.</p><button id="start">Bắt đầu</button><button id="audio" aria-pressed="false">Bật âm</button>
+</main><script src="game.js"></script><script src="view.js"></script></html>
