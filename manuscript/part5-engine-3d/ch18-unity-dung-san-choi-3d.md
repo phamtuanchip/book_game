@@ -13,10 +13,10 @@ Không cần tìm model. Một viên pin chỉ là quả cầu, nhân vật là 
 
 ## 1. Tạo project để có chỗ thử riêng
 
-Bài dùng **Unity 6.7 (6000.7)**, với giao diện Editor tiếng Anh. Trong Unity Hub chọn **New project → Universal 3D** (mẫu 3D dùng URP), đặt tên `CollectAndExit`. Tạo project ở một thư mục riêng, không mở hay ghi đè project khác. Không cần Starter Assets, Asset Store, Blender hay gói đồ họa bổ sung.
+Bài dùng **Unity 6.0 (6000.0)** và Input System như chương 10–13, với giao diện Editor tiếng Anh. Ta chỉ đổi template sang Universal 3D để dựng sân 3D; project 2D cũ giữ nguyên. Trong Unity Hub chọn **New project → Universal 3D** (mẫu 3D dùng URP), đặt tên `CollectAndExit`. Tạo project ở một thư mục riêng, không mở hay ghi đè project khác. Không cần Starter Assets, Asset Store, Blender hay gói đồ họa bổ sung.
 
 1. Trong bảng **Project**, tạo `Assets/Scenes` và `Assets/Scripts`. Mở cảnh mặc định có Main Camera và Directional Light, chọn **File → Save As…**, lưu thành `Assets/Scenes/CollectAndExit.unity`. Nếu cảnh có đối tượng mẫu khác, giữ lại đúng camera và đèn rồi xóa các đối tượng mẫu không dùng trong **cảnh mới**.
-2. Ví dụ chọn API bàn phím cũ để giữ code ngắn và không phải tạo tệp Input Actions. Trong **Edit → Project Settings → Player → Other Settings → Configuration**, tìm **Active Input Handling**. Chọn **Input Manager (Old)**, hoặc **Both** nếu mẫu cần giữ Input System. Khởi động lại Editor nếu được yêu cầu. Đây là lựa chọn của bài thực hành, không phải lời khuyên đổi dự án đang chạy.
+2. Trong **Window → Package Management → Package Manager** (hoặc **Window → Package Manager**), cài **Input System** tương thích từ Unity Registry. Trong **Edit → Project Settings → Player → Other Settings → Configuration**, chọn **Active Input Handling → Input System Package (New)**, lưu và khởi động lại nếu Editor yêu cầu. Không cần tạo Input Actions cho bài bàn phím này. Nhìn Console trước khi bấm Play; nếu thiếu namespace Input System, kiểm tra package trong đúng project này.
 3. Bật tab **Game** và **Console**. **Scene** là chỗ chỉnh đồ; **Game** là khung nhìn từ camera; **Hierarchy** là các đối tượng có mặt trong cảnh; **Inspector** là nơi chỉnh thông số của đối tượng đang chọn.
 
 **Điểm kiểm tra:** tên cảnh đang mở là CollectAndExit. Khi bấm Play, camera hiển thị cảnh. Thoát Play trước khi sửa Inspector: phần lớn chỉnh sửa làm trong Play Mode không được lưu vào cảnh.
@@ -82,9 +82,8 @@ Nếu phím không hoạt động, kiểm tra Game view có focus, rồi kiểm 
 
 Dời Barrier sang X = 2. Đoán lối vòng nào ngắn hơn rồi thử. Sau đó khôi phục X = 0 cho Chương 19. Bài này phân biệt sửa **bố cục sân** bằng Inspector với sửa **luật di chuyển** bằng C#.
 
-## Tài liệu chính thức (Unity 6.7)
+## Tài liệu chính thức (Unity 6.0)
 
-- [The GameObject class và primitive](https://docs.unity.com/en-us/engine/6000.7/manual/working-with-gameobjects/gameobject-fundamentals/class-game-object)
-- [CharacterController.Move](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/charactercontroller/move)
-- [Legacy Input Manager và Active Input Handling](https://docs.unity.com/en-us/engine/6000.7/manual/input/legacy/class-input-manager)
-- [Input.GetKey](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/input/getkey)
+- [GameObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-GameObject.html)
+- [CharacterController.Move](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CharacterController.Move.html)
+- [Input System trên Unity 6.0](https://docs.unity3d.com/6000.0/Documentation/Manual/com.unity.inputsystem.html)

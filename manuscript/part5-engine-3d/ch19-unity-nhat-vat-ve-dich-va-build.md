@@ -65,7 +65,18 @@ HUD dùng `OnGUI` và chỉ đọc trạng thái. Hàm đó có thể được g
 
 Nếu hiện `Add this scene to the active Build Profile before restarting.`, script không nạp cảnh. Hãy kiểm tra đúng cảnh đã lưu, trong đúng Scene List và vẫn được chọn.
 
-## 4. Tạo bản Windows và thử không dựa vào Editor
+## 4. Đưa Mầm-01 từ Blender vào sân, không thay luật
+
+Trước hết chạy được một lượt bằng Capsule. Ta tiếp tục nhánh **FBX → Unity** từ chương 17. Dùng FBX do bạn xuất từ bài Blender, không dùng file GLB node cứng để giả định đã có skeletal rig. Nếu chưa có FBX khớp, giữ Capsule và làm hết lượt chơi; chưa đánh dấu đạt ca tích hợp model.
+
+1. Đặt FBX và texture trong `Assets/Art/Characters/Mam01/`. Mở preview trong Importer. Với rig robot không theo sơ đồ người, chọn **Generic** nếu file có rig phù hợp. Kiểm Idle/Walk trong tab Animation; bật Loop Time cho hai clip này và Apply. Nếu không có clip, quay về bài xuất thay vì thêm một clip rỗng.
+2. Thêm instance FBX bên dưới `Player` dưới tên `Visual`; tắt **Renderer** của Body cũ hoặc ẩn riêng Body. Giữ `CharacterController`, script và scale gốc của Player. Đặt chân Visual ngang Y=0 của Player, chỉnh vị trí/hướng ở Visual; nếu muốn hình cao gần như Capsule trong sân, đo trước rồi chỉnh scale ở Visual, không kéo giãn collider để bù ảnh.
+3. Tạo Animator Controller có `Idle` mặc định, `Walk`, tham số float `Speed`. Tạo Idle → Walk với `Speed > 0.10`, Walk → Idle với `Speed < 0.08`, tắt Has Exit Time và đặt chuyển cảnh ngắn. Gắn Animator và controller lên Visual, tắt Apply Root Motion. Chép `Mam01Animation.cs` vào `Assets/Scripts`, gắn lên **cùng GameObject với Animator** và kéo Player vào trường Player.
+4. Chạy lượt kiểm: đứng yên thấy Idle; đi khắp sân thấy Walk; đẩy thẳng vào tường phải về Idle nếu không thật sự dời ngang. Script đọc quãng dời đo sau `CharacterController.Move`, không đọc phím làm tốc độ. Nếu người đi đúng mà hình sai, kiểm Animator, clip và chiều Visual; nếu luật mới sai, hiện lại Body để tách lỗi hình và luật. Chạy lại cả ca cửa khóa, thắng và nhấn R.
+
+`Jump` vẫn có trong phiếu giao tài sản để xem thử trong preview; sân này không có luật nhảy, nên không tự gắn animation Jump để giả vờ có bước nhảy. Các thao tác nhập/vận hành Animator ở trên chưa được xác minh trong Unity Editor.
+
+## 5. Tạo bản Windows và thử không dựa vào Editor
 
 Trong **Build Profiles**, chọn **Windows**. Nếu chưa hoạt động thì dùng **Switch Profile** hoặc **Switch Platform** theo nút hiện trên Editor. Nếu Windows không có sẵn, thêm module Windows Build Support tương ứng đúng bản Editor trong Unity Hub rồi mở lại project. Để kiến trúc mặc định phù hợp máy x64, chọn **Build and Run** và xuất tới một thư mục như `Builds/Windows` bên ngoài `Assets`. Development Build là tùy chọn khi cần log, không phải điều kiện để chơi.
 
@@ -93,8 +104,8 @@ Có tệp kiểm thử đơn giản `code/chapter-19/tests/CollectionRulesSmoke.
 
 Khi sang Unreal, giữ nguyên điều kiện thắng rồi so ba câu hỏi: sự kiện nào đổi điểm, lớp nào giữ trạng thái lượt và nút R đặt lại những gì. Nếu đổi cả luật lẫn engine cùng lúc, rất khó biết khác biệt đến từ đâu.
 
-## Tài liệu chính thức (Unity 6.7)
+## Tài liệu chính thức (Unity 6.0)
 
-- [SceneManager.LoadSceneAsync](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/scenemanagement/scenemanager/loadsceneasync)
-- [Build Profiles window reference](https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-settings/build-profiles-reference)
-- [Manage scenes in a build](https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-settings/build-profile-scene-list)
+- [SceneManager.LoadSceneAsync](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager.LoadSceneAsync.html)
+- [Build Profiles window reference](https://docs.unity3d.com/6000.0/Documentation/Manual/build-profiles.html)
+- [Manage scenes in a build](https://docs.unity3d.com/6000.0/Documentation/Manual/build-profile-scene-list.html)

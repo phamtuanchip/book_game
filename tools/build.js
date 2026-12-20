@@ -8,7 +8,8 @@ const { pathToFileURL } = require('url');
 const { execFileSync } = require('child_process');
 const MarkdownIt = require('markdown-it');
 const hljs = require('highlight.js');
-const { Drawing, rosette } = require('./svg');
+const { Drawing } = require('./svg');
+const { coverArt, chapterGrid } = require('./brand');
 
 const ROOT = path.join(__dirname, '..');
 const SRC = path.join(ROOT, 'manuscript');
@@ -257,7 +258,7 @@ const inlineTitle = (t) => md.renderInline(t);
 function shell({ title, desc, cls, chapters, href, main }) {
   return `<!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${strip(title)}</title><meta name="description" content="${md.utils.escapeHtml(strip(desc || meta.description))}"><meta name="theme-color" content="#8c1526"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%238c1526'/><path d='M6 0v32' stroke='%236d0f1d' stroke-width='4'/><text x='18' y='23' font-family='sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='%23f3d68b'>R</text></svg>">
+<title>${strip(title)}</title><meta name="description" content="${md.utils.escapeHtml(strip(desc || meta.description))}"><meta name="theme-color" content="#20414b"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2320414b'/%3E%3Cpath fill='%239ad2bb' d='M6 7h20v16H6zM10 23h4v4h-4zm8 0h4v4h-4z'/%3E%3Cpath fill='%2320414b' d='M10 12h4v4h-4zm8 0h4v4h-4z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"><script>(function(r){var t,z;try{t=localStorage.getItem('rb-theme');z=localStorage.getItem('rb-size')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(z)r.style.setProperty('--zoom',z)})(document.documentElement)</script><script src="reader.js" defer></script></head>
 <body class="${cls}"><a class="skip-link" href="#noi-dung">Đến nội dung</a>
 <header class="bar"><button class="bar-btn" type="button" data-act="menu" aria-controls="muc-luc" aria-expanded="false">Mục lục</button><a class="bar-title" href="index.html">${meta.title}</a><span class="bar-space"></span><button class="bar-btn" type="button" data-act="search">Tìm kiếm</button><button class="bar-btn" type="button" data-act="type" aria-expanded="false" aria-controls="tuy-chon">Cỡ chữ và màu</button><div class="type-panel" id="tuy-chon" hidden><div class="seg" role="group" aria-label="Cỡ chữ"><button type="button" data-zoom="-1">Nhỏ hơn</button><button type="button" data-zoom="1">Lớn hơn</button></div><div class="seg" role="group" aria-label="Màu nền"><button type="button" data-theme-set="light">Sáng</button><button type="button" data-theme-set="sepia">Giấy</button><button type="button" data-theme-set="dark">Tối</button></div></div><div class="progress" aria-hidden="true"><i></i></div></header>
@@ -269,8 +270,7 @@ function shell({ title, desc, cls, chapters, href, main }) {
 function opener(c, mins) {
   const label = c.num ? `Chương ${c.num}` : c.intro ? (PART_NAMES[c.part] || '').split(' — ')[0] : '';
   const title = c.intro ? c.title.replace(/^Phần \d+\s*—\s*/, '') : c.title;
-  const seed = c.num || (c.intro ? 40 + Number(c.part.match(/\d+/)[0]) : 33);
-  return `<header class="opener${c.intro ? ' opener-part' : ''}">${rosette(seed)}<div class="opener-in">${label ? `<p class="opener-no">${label}</p>` : ''}<h1>${inlineTitle(title)}</h1>${c.fm.summary ? `<p class="opener-sum">${inlineTitle(c.fm.summary)}</p>` : ''}${mins ? `<p class="opener-meta">Đọc khoảng ${mins} phút${c.fm.code ? `, <a href="${REPO}/tree/${REF}/${c.fm.code}">mở code của chương</a>` : ''}</p>` : ''}</div></header>`;
+  return `<header class="opener${c.intro ? ' opener-part' : ''}">${chapterGrid()}<div class="opener-in">${label ? `<p class="opener-no">${label}</p>` : ''}<h1>${inlineTitle(title)}</h1>${c.fm.summary ? `<p class="opener-sum">${inlineTitle(c.fm.summary)}</p>` : ''}${mins ? `<p class="opener-meta">Đọc khoảng ${mins} phút${c.fm.code ? `, <a href="${REPO}/tree/${REF}/${c.fm.code}">mở code của chương</a>` : ''}</p>` : ''}</div></header>`;
 }
 
 function buildHtml() {
@@ -283,6 +283,12 @@ function buildHtml() {
   fs.writeFileSync(path.join(DIST, 'fonts.css'), css);
   for (const f of files) fs.copyFileSync(f, path.join(DIST, 'fonts', path.basename(f)));
   if (fs.existsSync(path.join(ROOT, 'assets'))) fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
+  // Copy only the native teaching demo and its original sprite into the public reader.
+  const demo = path.join(DIST, 'demos', 'canvas-2d');
+  fs.mkdirSync(demo, { recursive: true });
+  for (const file of ['index.html', 'walkthrough.js']) fs.copyFileSync(path.join(ROOT, 'code', 'chapter-05-to-09', file), path.join(demo, file));
+  fs.copyFileSync(path.join(ROOT, 'code', 'chapter-09', 'robot.png'), path.join(demo, 'robot.png'));
+
   const index = [];
   let figures = 0;
   const done = chapters.map((c) => { const r = renderChapter(c); figures += r.figures; c.mins = minutes(r.html); return r; });
@@ -306,7 +312,7 @@ function buildHtml() {
 }
 
 function cover() {
-  return `<div class="cover">${rosette(32, { curves: 13 })}<div class="cover-in"><p class="cover-title">${meta.title}</p><p class="cover-sub">${meta.subtitle}</p><p class="cover-author">${meta.author || ''}</p></div></div>`;
+  return `<div class="cover">${coverArt()}<div class="cover-in"><p class="cover-series">Sổ tay thực hành game</p><p class="cover-title">${meta.title}</p><p class="cover-sub">${meta.subtitle}</p><p class="cover-author">${meta.author || ''}</p></div></div>`;
 }
 
 function home(chapters) {

@@ -33,7 +33,7 @@ Các trục của file nguồn và runtime có thể khác. glTF định nghĩa 
 
 Nếu chưa có Blender, vẫn có thể tập các bước nghiệm thu phía engine bằng `code/chapter-17/mam01-practice.glb`. Đây là Mầm-01 nguyên bản dựng từ các khối có khớp cứng, đứng cao 0,98 m, gồm Idle 2,0 s, Walk 1,0 s và Jump 1,0 s. Mẫu không có skinning/weight paint: nó không thay cho bài tự dựng rig, nhưng cho bạn một file GLB có các clip để làm đối chứng.
 
-Từ thư mục gốc repo, chạy `node code/chapter-17/check-glb.cjs`. Công cụ kiểm phần đầu GLB, phạm vi dữ liệu, kích thước nghỉ và tên/thời lượng clip. Kết quả đạt không đồng nghĩa hình và animation đã được xác nhận trong Unity/Godot; tự kiểm bằng scene nhập vẫn là bước bắt buộc. Không cần tải tài sản, cài thư viện hoặc có kết nối mạng để chạy lệnh này.
+Từ thư mục gốc repo, chạy `node code/chapter-17/check-glb.cjs`. Công cụ kiểm phần đầu GLB, buffer và ảnh không trỏ tài nguyên ngoài, phạm vi dữ liệu, thời gian keyframe thực trong BIN và kích thước nghỉ của mẫu. Phép đo chiều cao chỉ dùng mô hình khối chuẩn, không áp dụng cho asset bất kỳ có xoay ở tư thế nghỉ, ma trận hay scale cha đặc biệt. Kết quả đạt không đồng nghĩa hình và animation đã được xác nhận trong Unity/Godot; tự kiểm bằng scene nhập vẫn là bước bắt buộc. Không cần tải tài sản, cài thư viện hoặc có kết nối mạng để chạy lệnh này.
 
 {{fig:blender-asset-handoff}}
 

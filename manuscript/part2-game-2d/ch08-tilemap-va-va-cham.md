@@ -59,12 +59,12 @@ Giá trị 0,001 là khoảng bù biên nhỏ phù hợp kích thước pixel c�
 ## Bài tập
 
 1. Điểm x = 64 thuộc cột nào, và nếu đó là mép phải **không gồm** của hộp thì hộp kết thúc ở cột nào?
-2. Với tốc độ 2.400 px/s và 60 tick/s, vì sao kiểm tra vị trí đích có thể không đủ?
+2. Với tốc độ 3.600 px/s và 60 tick/s, vì sao kiểm tra vị trí đích có thể không đủ?
 
 ## Lời giải tham khảo
 
 1. Tọa độ điểm 64 thuộc cột 2; hộp kết thúc ngay trước 64 nên ô cuối là cột 1.
-2. Một tick đi 40 px, lớn hơn một ô tường 32 px. Vị trí đầu và cuối có thể đều trống dù đường nối cắt qua tường. Chia chuyển động ra bước nhỏ hơn hoặc kiểm tra toàn đường đi.
+2. Một tick đi 60 px. Cho tường chiếm X từ 96 đến 128, nhân vật rộng 18 px, và tâm ở (85, 48). Cần vượt ít nhất 9 + 32 + 9 = 50 px để cả hộp qua khỏi tường. Tâm nhảy thẳng tới (145, 48) trông hợp lệ ở điểm cuối; tại (115, 48), hộp lại chạm tường. Ca Node trong chương 9 kiểm cả ba vị trí. Chia chuyển động thành bước nhỏ hơn hoặc dùng phép kiểm va chạm suốt đường đi.
 
 ## Tóm tắt
 

@@ -16,27 +16,48 @@ const jsonEnd=20+jsonLength;
 const g=JSON.parse(raw.subarray(20,jsonEnd).toString('utf8'));
 assert.equal(u32(jsonEnd+4),0x004e4942,'Second chunk is BIN');
 const bin=raw.subarray(jsonEnd+8);
+assert.equal(g.buffers.length,1,'One embedded BIN buffer');
+assert.ok(g.buffers.every(b=>b.uri===undefined),'External buffer URI');
+assert.ok((g.images||[]).every(image=>image.uri===undefined),'External image URI');
 assert.equal(bin.length,u32(jsonEnd),'Binary length');
 assert.ok(bin.length-g.buffers[0].byteLength>=0 && bin.length-g.buffers[0].byteLength<4);
 const components={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}, widths={5123:2,5126:4};
 for(const a of g.accessors){
   const view=g.bufferViews[a.bufferView];
+  assert.equal(view.buffer,0,'Accessor must use embedded buffer');
   const actualLength=a.count*components[a.type]*widths[a.componentType];
   assert.ok((a.byteOffset||0)+actualLength<=view.byteLength,'Accessor bounds');
   assert.ok(view.byteOffset+view.byteLength<=bin.length,'Buffer view bounds');
   assert.equal(view.byteOffset%4,0,'Alignment');
 }
 assert.deepEqual(g.animations.map(x=>x.name),['Idle','Walk','Jump']);
+const durations={Idle:2,Walk:1,Jump:1};
 for(const a of g.animations) for(const c of a.channels){
   const sm=a.samplers[c.sampler], from=g.accessors[sm.input], to=g.accessors[sm.output];
   assert.equal(from.count,to.count,'Each channel has one sampled value per time');
   assert.ok(g.nodes[c.target.node],'Channel target must exist');
   assert.equal(to.type,c.target.path==='rotation'?'VEC4':'VEC3');
+  assert.equal(from.type,'SCALAR');
+  assert.equal(from.componentType,5126,'Time is a float');
+  const timeView=g.bufferViews[from.bufferView];
+  assert.ok(!timeView.byteStride||timeView.byteStride===4,'Tightly packed times');
+  const times=Array.from({length:from.count},(_,i)=>bin.readFloatLE((timeView.byteOffset||0)+(from.byteOffset||0)+i*4));
+  assert.ok(times.length>=2&&times.every((t,i)=>Number.isFinite(t)&&(i===0||t>times[i-1])),'Finite, increasing times');
+  assert.ok(Math.abs(times[0])<1e-5&&Math.abs(times.at(-1)-durations[a.name])<1e-5,'Clip duration for '+a.name);
 }
 let lo=Infinity,hi=-Infinity;
 function bounds(i,y=0){
-  const n=g.nodes[i]; y+=(n.translation||[])[1]||0;
-  if(n.mesh!==undefined){lo=Math.min(lo,y-n.scale[1]/2);hi=Math.max(hi,y+n.scale[1]/2);}
+  const n=g.nodes[i];
+  assert.ok(!n.matrix&&(!n.rotation||n.rotation.every((v,j)=>v===(j===3?1:0))),'Checker expects axis-aligned rest nodes');
+  y+=(n.translation||[])[1]||0;
+  if(n.mesh!==undefined){
+    const primitive=g.meshes[n.mesh].primitives[0];
+    assert.equal(g.meshes[n.mesh].primitives.length,1,'One primitive per teaching box');
+    const pos=g.accessors[primitive.attributes.POSITION], scale=n.scale?.[1]||1;
+    assert.ok(pos.min?.[1]===-.5&&pos.max?.[1]===.5&&scale>0,'Normalized teaching box');
+    lo=Math.min(lo,y-scale/2);hi=Math.max(hi,y+scale/2);
+  }
+  if(n.children?.length) assert.ok(!n.scale||n.scale.every(v=>v===1),'Parent scale is not supported by this checker');
   for(const c of n.children||[]) bounds(c,y);
 }
 g.scenes[g.scene].nodes.forEach(i=>bounds(i));

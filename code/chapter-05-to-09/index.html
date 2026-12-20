@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Năm mốc Canvas · Tôi đi làm game</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f7f0e0;color:#173940;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:1rem}h1{line-height:1.2}
+a{color:#205f55}button{font:inherit;color:inherit;font-weight:600;border:1px solid #628c85;background:#fffaf0;border-radius:.45rem;padding:.35rem .65rem;min-height:44px;cursor:pointer}
+button[aria-current]{background:#224b50;color:#fff}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #417c8d;outline-offset:2px}
+#stages,#directions,.actions{display:flex;gap:.4rem;flex-wrap:wrap}
+canvas{display:block;width:min(100%,32rem);height:auto;image-rendering:pixelated;border:1px solid #193943}
+#status{min-height:1.6em}button,[role=group]{touch-action:manipulation}
+</style>
+</head>
+<body><main>
+<a href="../../index.html">Về sách Tôi đi làm game</a>
+<h1>Năm mốc Canvas</h1>
+<p>Chọn từng mốc để thấy khung hình, điều khiển, va chạm, luật và phản hồi xuất hiện lần lượt.</p>
+<nav id="stages" aria-label="Mốc thực hành"></nav>
+<p id="lesson"></p>
+<canvas id="scene" width="288" height="160" tabindex="0" aria-label="Sân luyện Mầm-01. Có thể dùng phím mũi tên sau khi chọn mốc hai trở lên.">
+Sân đi bốn hướng. Dùng các nút hướng bên dưới nếu không có bàn phím.
+</canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="directions" role="group" aria-label="Di chuyển" hidden>
+<button data-dir="up" type="button">↑ Lên</button><button data-dir="left" type="button">← Trái</button>
+<button data-dir="down" type="button">↓ Xuống</button><button data-dir="right" type="button">→ Phải</button>
+</div>
+<p class="actions"><button id="reset" type="button">Chơi lại</button><button id="sound" type="button" aria-pressed="false" hidden>Bật âm</button></p>
+<p id="hud" hidden></p>
+</main>
+<script defer src="walkthrough.js"></script>
+</body></html>

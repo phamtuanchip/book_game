@@ -1,9 +1,8 @@
-/* Sách đọc online. Ý tưởng: ownership là cuốn sổ đỏ của giá trị, nên bìa và đầu chương mang màu son
-   cùng hoa văn guilloche của giấy chứng nhận; phần thân giữ trắng và yên để đọc lâu. */
+/* Sổ tay thực hành: giấy ngà, lưới tọa độ và đường nét bản vẽ kỹ thuật của Mầm-01. */
 :root {
-  --son:#8c1526; --son-dam:#6d0f1d; --son-nhat:#f9e9ea; --kim:#f3d68b;
+  --son:#224b50; --son-dam:#193943; --son-nhat:#e6f1eb; --kim:#edcf94;
   --giay:#ffffff; --nen:#f4f5f7; --muc:#1d222b; --muc-nhat:#59626f; --ke:#d9dde3;
-  --link:#0f4c81; --nhan:#8c1526;
+  --link:#0f4c81; --nhan:#226459;
   --code-bg:#f5f6f8; --code-ke:#e1e5ea; --out-bg:#20252e; --out-fg:#e4e8ee;
   --h-cm:#68717d; --h-kw:#a11a3a; --h-ty:#0e6377; --h-st:#2c6a34; --h-nu:#8a4b00; --h-fn:#174f8f; --h-me:#6a3d94;
   --serif:'Literata Variable', Georgia, 'Times New Roman', serif;
@@ -17,12 +16,12 @@
   color-scheme:light;
 }
 :root[data-theme=sepia] {
-  --giay:#f8f1e3; --nen:#efe5d1; --muc:#33291c; --muc-nhat:#6a5b47; --ke:#dccfb6; --code-bg:#f0e6d2; --code-ke:#ddcfb3; --son-nhat:#f2dfd3;
+  --giay:#f8f1e3; --nen:#efe5d1; --muc:#33291c; --muc-nhat:#6a5b47; --ke:#dccfb6; --code-bg:#f0e6d2; --code-ke:#ddcfb3; --son-nhat:#e5ecdf;
   --f-nen:#fcf7ec; --k-giay:#fffdf7; --h-cm:#6f6654;
 }
 :root[data-theme=dark] {
-  --son:#7a1423; --son-dam:#5c0e1a; --son-nhat:#2b1a20; --giay:#161a21; --nen:#101318; --muc:#dfe3ea; --muc-nhat:#98a2b0; --ke:#2d343e;
-  --link:#85b9ea; --nhan:#f0919f; --code-bg:#1d222b; --code-ke:#2d343e; --out-bg:#0d1014; --out-fg:#d5dbe3;
+  --son:#26525a; --son-dam:#193943; --son-nhat:#21383d; --giay:#161a21; --nen:#101318; --muc:#dfe3ea; --muc-nhat:#98a2b0; --ke:#2d343e;
+  --link:#85b9ea; --nhan:#9ad2bb; --code-bg:#1d222b; --code-ke:#2d343e; --out-bg:#0d1014; --out-fg:#d5dbe3;
   --h-cm:#8b95a3; --h-kw:#f392a6; --h-ty:#79cadb; --h-st:#9dd2a0; --h-nu:#eab676; --h-fn:#93c1f5; --h-me:#ccaaf0;
   --f-nen:#1a1f27; --f-chu:#e6eaf0; --f-phu:#a3adba; --f-net:#8b96a4;
   --k-giay:#232932; --k-giay-n:#75808e; --k-son:#43202a; --k-son-n:#e48391; --k-muc:#1b3148; --k-muc-n:#76aede; --k-luc:#193628; --k-luc-n:#6bc398;
@@ -78,15 +77,14 @@ main:focus { outline:none; }
 
 /* ---- đầu chương ---- */
 .opener { position:relative; overflow:hidden; background:var(--son); color:#fff; }
-.opener .rosette { position:absolute; right:-7rem; top:50%; width:30rem; transform:translateY(-50%); }
-.rosette path { fill:none; stroke:var(--kim); stroke-width:.75; opacity:.5; }
+.opener .chapter-grid { position:absolute; right:-3rem; top:50%; width:26rem; transform:translateY(-50%); pointer-events:none; mask-image:linear-gradient(to right, transparent, #000 38%); }
 .opener-in { position:relative; max-width:62.5rem; margin:0 auto; padding:3.4rem 2rem 2.9rem; }
 .opener-in > * { max-width:38rem; }
 .opener-no { margin:0 0 .5rem; font:600 1.05rem/1.2 var(--sans); color:var(--kim); }
 .opener h1 { margin:0; font:700 clamp(1.8rem, 1.25rem + 2.1vw, 2.75rem)/1.2 var(--sans); letter-spacing:-.018em; text-wrap:balance; }
 .opener code { background:none; border:0; padding:0; font-size:.94em; color:inherit; }
-.opener-sum { margin:1rem 0 0; font-size:1.08em; line-height:1.6; color:#fbe9ea; }
-.opener-meta { margin:1.1rem 0 0; font:500 .85rem/1.5 var(--sans); color:#f0cfd3; }
+.opener-sum { margin:1rem 0 0; font-size:1.08em; line-height:1.6; color:#edf6f1; }
+.opener-meta { margin:1.1rem 0 0; font:500 .85rem/1.5 var(--sans); color:#cfe5dd; }
 .opener-meta a { color:inherit; }
 .opener-part .opener-in { padding-top:5.5rem; padding-bottom:5rem; }
 
@@ -259,16 +257,16 @@ dialog.search { width:min(44rem,94vw); margin-top:8vh; max-height:80vh; border:1
 .results p { margin:.8rem; color:var(--muc-nhat); font-size:.92rem; }
 
 /* ---- bìa và trang chủ ---- */
-.cover { position:relative; overflow:hidden; aspect-ratio:3/4.25; width:100%; background:var(--son); color:var(--kim); border-radius:3px 8px 8px 3px; box-shadow:0 18px 44px rgba(60,8,18,.32); }
-.cover::before { content:""; position:absolute; inset:0 auto 0 0; width:4.5%; background:var(--son-dam); }
-.cover::after { content:""; position:absolute; inset:4% 4.5% 4% 8.5%; border:1px solid var(--kim); outline:1px solid var(--kim); outline-offset:-5px; opacity:.75; }
-.cover .rosette { position:absolute; left:15%; width:76%; top:42%; }
-.cover .rosette path { opacity:.62; }
-.cover-in { position:absolute; inset:9% 11% 9% 15%; display:flex; flex-direction:column; z-index:1; }
+.cover { position:relative; overflow:hidden; aspect-ratio:3/4.25; width:100%; background:#f7f0e0; color:#213e46; border-radius:3px 8px 8px 3px; box-shadow:0 14px 34px rgba(22,61,63,.24); }
+.cover::before { content:""; position:absolute; inset:0 auto 0 0; width:4.5%; background:#224b50; }
+.cover::after { content:""; position:absolute; inset:3.6% 4% 3.6% 7%; border:1px solid #90a59b; opacity:.72; pointer-events:none; }
+.cover .cover-art { position:absolute; left:9%; width:87%; bottom:7%; }
+.cover-in { position:absolute; inset:8.5% 10% auto 14%; display:flex; flex-direction:column; z-index:1; }
 .cover p { margin:0; }
-.cover-title { font:700 2.5rem/1.08 var(--sans); letter-spacing:-.025em; color:#fff3d2; }
-.cover .cover-sub { margin-top:.7rem; font:500 .86rem/1.45 var(--sans); color:#f6dfa9; }
-.cover .cover-author { margin-top:auto; font:600 1rem/1 var(--sans); }
+.cover .cover-series { margin-bottom:.55rem; font:700 .65rem/1.2 var(--mono); color:#42615f; text-transform:uppercase; letter-spacing:.065em; }
+.cover-title { font:700 2.45rem/1.04 var(--sans); letter-spacing:-.045em; color:#203c45; }
+.cover .cover-sub { margin-top:.6rem; font:500 .84rem/1.4 var(--sans); color:#345255; }
+.cover .cover-author:not(:empty) { margin-top:.6rem; font:600 .83rem/1.25 var(--sans); color:#345255; }
 .hero { display:grid; grid-template-columns:minmax(0,19rem) minmax(0,32rem); gap:3.5rem; align-items:center; justify-content:center; padding:3.5rem 2rem 2.5rem; }
 .hero h1 { margin:0 0 .9rem; font:700 clamp(2.2rem,1.6rem + 2.4vw,3.4rem)/1.08 var(--sans); letter-spacing:-.028em; }
 .hero .lead { margin:0 0 1.5rem; font-size:1.12em; }
@@ -313,7 +311,7 @@ dialog.search { width:min(44rem,94vw); margin-top:8vh; max-height:80vh; border:1
   .bar-title { display:none; }
   .page { padding:1.8rem 1.1rem .5rem; }
   .opener-in { padding:2.4rem 1.1rem 2.1rem; }
-  .opener .rosette { right:-13rem; opacity:.75; }
+  .opener .chapter-grid { right:-11rem; opacity:.55; }
   .sec-chuyen, .figure { margin-left:-1.1rem; margin-right:-1.1rem; }
   .sec-chuyen { border-radius:0; padding:1.6rem 1.1rem .7rem; }
   .figure .canvas, .figure .step { border-radius:0; border-left:0; border-right:0; padding:.9rem .8rem; }
@@ -324,7 +322,8 @@ dialog.search { width:min(44rem,94vw); margin-top:8vh; max-height:80vh; border:1
   .turn { width:calc(100% - 2.2rem); }
   .hero { grid-template-columns:minmax(0,1fr); gap:2rem; padding:1.8rem 1.1rem; }
   .hero .cover { max-width:15rem; margin:0 auto; }
-  .cover-title { font-size:2rem; }
+  .cover-title { font-size:1.9rem; }
+  .cover .cover-sub { font-size:.75rem; }
   .home-toc, .home-fig { padding-left:1.1rem; padding-right:1.1rem; }
   .home-fig .figure { margin:1.5rem -1.1rem; }
   .home-part li a { grid-template-columns:2rem 1fr; }

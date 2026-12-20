@@ -44,16 +44,16 @@ module.exports = {
     }
   },
   'canvas-sang-unity-2d': {
-    cap: 'Thay bộ phận đọc input, hệ hiển thị và va chạm; giữ mục tiêu và các điều kiện thắng/thua.',
-    alt: 'Bên trái Canvas, giữa hợp đồng Qua sân, bên phải Unity 2D. Phần thiết bị và cách vẽ khác nhau.',
+    cap: 'Hai game dùng chung cấu trúc một lượt chơi, nhưng biến thể Unity đổi điều khiển và luật thắng.',
+    alt: 'Bên trái Canvas nhìn từ trên, giữa cấu trúc lượt chơi, bên phải Unity 2D chạy ngang.',
     draw(d) {
       d.size(690,218);
-      const left=d.box(17,25,191,68,['Canvas','Pixel, drawImage'],'muc');
-      const mid=d.box(249,25,191,68,['Luật Qua sân','Chạy, né, tới cửa'],'son');
-      const right=d.box(481,25,191,68,['Unity 2D','Unit, SpriteRenderer'],'luc');
+      const left=d.box(17,25,191,68,['Canvas','Đi bốn hướng, nhặt mảnh'],'muc');
+      const mid=d.box(249,25,191,68,['Cấu trúc lượt chơi','Chơi, kết quả, thử lại'],'son');
+      const right=d.box(481,25,191,68,['Unity 2D','Chạy, nhảy, qua cửa'],'luc');
       d.arrow(left,mid);d.arrow(mid,right);
       d.box(17,120,191,71,['Input khi trình duyệt vẽ','Va chạm trong mô phỏng JS'],'giay');
-      d.box(249,120,191,71,['Thắng / thua','R trở về điểm đầu'],'vang');
+      d.box(249,120,191,71,['Tách luật và hình','Đặt lại về điểm đầu'],'vang');
       d.box(481,120,191,71,['Update → FixedUpdate','Collider, kích hoạt trigger'],'giay');
     }
   },

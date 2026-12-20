@@ -21,3 +21,10 @@ Người biết lập trình tiếng Việt nhưng chưa từng làm game có th
 2. Các chương Unity có hai phiên bản tài liệu (6.0 và 6.7). Khóa một bản thực hành hoặc ghi khác biệt đã chạy; không lẫn tên menu. Blender phải nối được một tài sản đến đích đã học; GLB node cứng không thay ví dụ rig/skinning.
 3. Sơ đồ là sơ đồ, không phải ảnh chụp GUI. Tối thiểu một lượt đi thật với từng hướng dẫn công cụ trước bản hoàn chỉnh; với bản review ghi rõ màn nào chưa kiểm.
 4. Kiểm mục lục, gọi file mẫu và test; đọc như người mới từ chương 1 đến bài chạy đầu tiên, ghi điểm đứt mạch. Nhờ Codex review độc lập, chỉ chỉ ra lỗi, không gửi bản chưa kiểm cho anh như bản hoàn chỉnh.
+
+
+## Ba quyết định của vòng biên tập này
+
+1. **Tách điều ta quan sát được khỏi cách thực hiện.** Giữ ví dụ ba FPS và phần phân biệt game loop với luồng thực thi, vì người đọc có phép thử trước khi đụng editor. Tham chiếu phần Game Loop công khai của Nystrom và trích đoạn Pearson của Madhav để kiểm thứ tự. Sau đó, tách rõ sprite (điều được vẽ), trạng thái (bản ghi của game) và tick (nhịp cập nhật), không giải quyết cả ba bằng một ví dụ Unity chưa cài được.
+2. **Mỗi bước có dấu hiệu để biết đã làm đúng.** Trang và mục lục Apress về sách của Hardman dùng các dự án thực hành tích lũy; danh mục Packt của sách Blueprint dùng trình tự theo công cụ. Bản này bổ sung năm mốc Canvas chạy độc lập, mỗi mốc có lỗi để tự tạo; Unity và Unreal có ca đầu ra mong đợi. Việc đối chiếu dựa trên trang giới thiệu và mục lục công khai, không suy diễn chất lượng các chương thương mại chưa đọc.
+3. **Giữ một họ bài toán, không gọi mọi dự án là bản port.** Từ sân J2ME/Canvas tới Mầm-01 trong 3D, thứ giữ được là cách nhìn về vòng chơi, va chạm, phản hồi và nghiệm thu; biến thể platformer thay luật một cách có chủ ý. Bài tập cửa khóa nối việc thiết kế với kiểm thử và vận hành bản phát hành, thay vì thêm một đoạn liệt kê công cụ. Không cần học cả Unity lẫn Unreal để kết thúc tuyến 3D.

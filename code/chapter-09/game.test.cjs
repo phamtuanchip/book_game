@@ -14,3 +14,28 @@ to(2,3);to(2,4);to(5,4);to(5,2);to(7,2);to(9,2);to(9,5);to(9,2);to(10,2);to(10,1
 assert.equal(sparks,3);assert.equal(wins,1);assert.equal(s.won,true);const ticks=s.ticks;assert.deepEqual(G.update(s,1,1),[]);assert.equal(s.ticks,ticks);
 });
 test('best validates and only replaces a slower score; blocked storage is harmless',()=>{const data=new Map(),storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};assert.equal(G.best(storage),null);assert.equal(G.best(storage,60),60);assert.equal(G.best(storage,61),60);assert.equal(G.best(storage,42),42);assert.equal(G.best(storage,NaN),42);assert.equal(G.best({getItem(){throw Error('blocked');}},null),null);});
+
+test('gate reports missing pieces only on entry and wins after return with all pieces',()=>{
+ const s=G.create(['######','#SG*.#','######']);
+ const advance=(direction,n)=>Array.from({length:n},()=>G.update(s,direction,0)).flat();
+ assert.deepEqual(advance(1,18),['locked']);
+ assert.deepEqual(advance(0,20),[]);
+ assert.deepEqual(advance(1,12),['spark']);
+ assert.deepEqual(advance(-1,13),['win']);
+ assert.ok(s.won);
+});
+test('best survives failed writes and never replaces a faster session time',()=>{
+ let persisted='900', fail=true;
+ const storage={getItem:()=>persisted,setItem(_key,value){if(fail)throw Error('quota');persisted=value;}};
+ const first=G.best(storage,300);
+ assert.equal(first,300); assert.equal(persisted,'900');
+ const second=G.best(storage,600,first); assert.equal(second,300);
+ fail=false; assert.equal(G.best(storage,601,second),300); assert.equal(persisted,'300');
+ assert.equal(G.best(null,350,second),300);
+});
+test('destination-only collision can skip a full tile with the real hitbox',()=>{
+ const s=G.create(['#######','#S.#G.#','#######']);
+ assert.equal(G.blocked(s,85,48),false);
+ assert.equal(G.blocked(s,115,48),true);
+ assert.equal(G.blocked(s,145,48),false);
+});

@@ -1,34 +1,34 @@
 ---
 chapter: 12
-title: "Đưa Qua sân 2D từ Canvas vào Unity"
-summary: "Giữ vòng chạy–né–qua đích, ánh xạ pixel sang đơn vị Unity, dùng sprite, Animator và vật lý 2D."
+title: "Từ Qua sân Canvas đến biến thể chạy–nhảy Unity"
+summary: "Tái dùng cấu trúc một lượt chơi, đổi sang chạy ngang và nhảy, rồi dựng collider và hoạt ảnh trong Unity."
 ---
 # Chương 12. Đưa Qua sân 2D từ Canvas vào Unity
 
 ## Mục tiêu
 
-Port (chuyển nền tảng) không phải dán nguyên JavaScript vào C#. Ta giữ luật, thay đường vào, vật lý và hình ảnh. Bản gọn trong chương có cửa đích, một chướng ngại và hố nếu đi khỏi sàn: giữ trái/phải để chạy, bấm Space để nhảy, chạm nguy hiểm hay rơi thì thua, qua cửa thì thắng, R thử lại. Chú ý phân biệt **luật giữ nguyên**, **thông số được đổi đơn vị**, và **tính năng thêm sau**. Chẳng hạn HUD cũ không quyết định va chạm; bản Unity hiển thị cùng kết quả nhưng có thể vẽ bằng công cụ khác.
+Bản Canvas ở chương 9 là game nhìn từ trên xuống: đi bốn hướng, nhặt ba mảnh sáng rồi mở cửa. Bài Unity 2D này là **một biến thể chạy–nhảy nhìn ngang**, không phải bản chuyển nền tảng giữ nguyên luật. Bạn dùng phím trái/phải, Space để nhảy, tránh bẫy và hố, rồi vào cửa để thắng. R thử lại.
 
-## 1. Viết hợp đồng trước khi port
+## 1. Xác định luật đổi, cấu trúc giữ
 
 {{fig:canvas-sang-unity-2d}}
 
-| Trên Canvas | Trong bài Unity 2D | Điều không đổi |
+| Thành phần | Canvas chương 9 | Unity chương 12 |
 | --- | --- | --- |
-| Phím từ sự kiện bàn phím | `Keyboard.current`, lấy mẫu trong `Update` | Trái/phải vẫn đi hai chiều; một lần nhấn Space chỉ yêu cầu một lần nhảy. |
-| Vị trí/hiển thị theo pixel, nhiều Canvas dùng Y tăng xuống | Tọa độ thế giới: X ngang, Y tăng lên, camera nhìn dọc Z | Đích vẫn bên phải, người nhảy vẫn đi lên trên hình. |
-| Nếu mã cũ kiểm AABB thủ công | BoxCollider2D, trigger và trạng thái kết thúc | Chạm nguy hiểm không tính thắng. |
-| `drawImage` đổi khung | SpriteRenderer, Animator chỉ vẽ tư thế | Hình đổi mà vùng va chạm chưa đổi. |
-| Gọi `restart` của mô phỏng | Đặt Rigidbody2D và trạng thái về spawn | Đặt lại ngay, không tạo thêm người chơi. |
+| Một lượt chơi và phím thử lại | Tìm đồ → tới cửa → thắng → chơi lại | Chạy, né, qua cửa hoặc thua → chơi lại. Giữ cách tách trạng thái và hiển thị. |
+| Điều khiển | Bốn hướng trên mặt phẳng, không nhảy | Trái/phải và Space. Thêm trọng lực; lấy mẫu bàn phím ở Update, áp dụng nhảy ở FixedUpdate. |
+| Điều kiện thắng | Nhặt đủ ba mảnh mới mở cửa | Vào cửa khi không chạm bẫy. Bài này không có thu thập vật phẩm. |
+| Hình và vùng chạm | Vẽ sprite; mã so hộp va chạm | SpriteRenderer/Animator vẽ; Collider2D và trigger xét kết quả. Tư thế không thay luật. |
+| Mặt phẳng | X ngang, Y màn hình tăng xuống | X ngang, Y thế giới tăng lên; camera nhìn theo chiều sâu Z. |
 
-Ví dụ quy đổi: bạn chọn `1 unit = 100 px`, tốc độ 450 px/s thành 4,5 unit/s. Với origin Canvas là ngang giữa, ở mặt sàn `(cx, cy)`, vị trí trong Unity là `((px-cx)/100, (cy-py)/100)`. Dùng chung một quy ước cho người/sàn/đích, không đổi quy ước giữa render và collider. **Pixels Per Unit** trong Inspector của ảnh quyết định ảnh chiếm bao nhiêu unit; không tự hiệu chỉnh vận tốc hay hình dạng collider cho bạn. Với nhân vật 80 px và 100 PPU, ảnh khoảng 0,8 unit cao; đo bounds va chạm bằng công cụ Edit Collider sau khi đặt scale.
+Đừng bê tọa độ trực tiếp. Nếu origin Canvas là giữa ngang, ở mặt sàn `(cx, cy)`, phép đổi từ pixel sang unit thường có dạng `((px-cx)/k, (cy-py)/k)` với k là hệ số bạn chọn cho bố cục. **Pixels Per Unit** của sprite chỉ quyết định kích thước hình trong Editor, không tự chỉnh vận tốc hoặc collider. Chương 13 giữ đúng luật chạy–nhảy ở đây để cho bạn thấy sự khác biệt giữa 2D và một sân nhìn có chiều sâu. Chương 18–19 quay lại họ bài toán nhặt đủ đồ rồi mở cửa của Canvas.
 
 ## 2. Nhập một sprite sheet, chưa bắt buộc animation
 
-1. Lấy PNG sprite sheet tự vẽ ở phần II hoặc một PNG mà bạn được quyền dùng. Chép vào `Assets/Art`. Chọn file trong Project; Inspector đặt **Texture Type = Sprite (2D and UI)**, **Sprite Mode = Multiple**, **Pixels Per Unit = 100**, Apply. Pixel art thường dùng Filter Mode **Point** và cân nhắc Compression None để kiểm pixel nét. Với ảnh vẽ lớn, đừng mặc định Point.
-2. Mở **Sprite Editor**. Nếu nút không có, kiểm package **2D Sprite** trong Package Manager và Texture Type. Trong Sprite Editor chọn **Slice → Grid By Cell Size** nếu ảnh có lưới đều, điền kích thước một ô đúng theo file đã vẽ. Nếu ảnh có margin/gutter, điền Offset/Padding tương ứng; nếu dùng Automatic thì kiểm tay không cắt mất tay/chân. Chọn pivot nhất quán, chẳng hạn Bottom Center với dáng đứng. Apply ở Sprite Editor.
+1. Lấy `code/chapter-09/robot.png` đi kèm sách (xuất từ SVG nguyên bản Mầm-01, 72 × 24 px) hoặc PNG sprite sheet bạn tự tạo. Chép vào `Assets/Art`. Chọn file trong Project; Inspector đặt **Texture Type = Sprite (2D and UI)**, **Sprite Mode = Multiple**, **Pixels Per Unit = 30**, Apply. Pixel art thường dùng Filter Mode **Point** và cân nhắc Compression None để kiểm pixel nét. Với ảnh vẽ lớn, đừng mặc định Point.
+2. Mở **Sprite Editor**. Nếu nút không có, kiểm package **2D Sprite** trong Package Manager và Texture Type. Trong Sprite Editor chọn **Slice → Grid By Cell Size** nếu ảnh có lưới đều, nhập 24 × 24 cho PNG đi kèm, hoặc kích thước một ô đúng với file bạn tự vẽ. Nếu ảnh có margin/gutter, điền Offset/Padding tương ứng; nếu dùng Automatic thì kiểm tay không cắt mất tay/chân. Chọn Bottom Center nhất quán cho bài này. Apply ở Sprite Editor.
 3. Mở mũi tên cạnh PNG trong Project. Bạn phải thấy các sprite con, mỗi sprite là một ô. Kéo **một sprite con** vào Scene, không lấy nguyên tấm sheet làm hình nhân vật. Phân biệt pivot của ảnh (điểm để nó đặt hình) với collider gameplay.
-4. Nếu sprite đang hoạt hình xấu, vẫn dùng Square bằng màu như chương 11 để hoàn tất luật trước. Sau khi chơi được, thêm `Visual` làm con của Runner và gắn Sprite Renderer vào con. Bước này cho phép lật ảnh và đổi pivot mà không xê dịch probe hoặc collider gốc.
+4. Nếu sprite đang hoạt hình xấu, vẫn dùng Square bằng màu như chương 11 để hoàn tất luật trước. Sau khi chơi được, thêm `Visual` làm con của Runner, vị trí local `(0,-0.4,0)`, scale 1 và gắn Sprite Renderer vào con. Ô 24 px tại 30 PPU cao 0,8 unit; phần alpha có thể khiến thân nhìn thấp hơn, nên kiểm chân bằng cách nhìn Scene thay vì tăng kích thước collider. Bước này cho phép lật ảnh và đổi pivot mà không xê dịch probe hoặc collider gốc.
 
 ### Tư thế chạy không quyết định thắng
 
@@ -36,7 +36,7 @@ Mở **Window → Animation → Animation** khi chọn `Visual`, tạo clip `Idl
 
 ## 3. Dựng scene `02-QuaSan2D`
 
-Tạo scene mới cùng template. Camera `(0, 1.5, -10)`, rotation `(0, 0, 0)`, Orthographic Size `4.5`, Game view 16:9. Bảng sau dùng Square sprite mặc định rộng/cao khoảng một unit; nếu asset của bạn khác, chỉnh scale hoặc collider để đạt kích thước trong bảng. Nên để sprite hiển thị bên ngoài Rigidbody2D hoặc trên Visual con. Với sprite gốc dùng tạm, sự lệch collider nhìn thấy ngay trong Scene.
+Tạo scene mới cùng template. Giữ Runner gốc scale 1; đặt Size của BoxCollider2D bằng `(0.8,0.8)` và chỉnh hình ở Visual riêng. Camera `(0, 1.5, -10)`, rotation `(0, 0, 0)`, Orthographic Size `4.5`, Game view 16:9. Bảng sau dùng Square sprite mặc định rộng/cao khoảng một unit; nếu asset của bạn khác, chỉnh scale hoặc collider để đạt kích thước trong bảng. Nên để sprite hiển thị bên ngoài Rigidbody2D hoặc trên Visual con. Với sprite gốc dùng tạm, sự lệch collider nhìn thấy ngay trong Scene.
 
 | Vật | Position (X,Y,Z) | Kích thước mong muốn | Component |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Với bản 6000.0, mã dùng `Rigidbody2D.linearVelocity`. Cập nhật velocit
 
 ## Bài tập và lời giải mẫu
 
-1. **Đo sau khi port.** Tăng/giảm FPS render của Editor (ví dụ trong Game view có bật VSync hay không). Tốc độ vật lý theo giây giữ gần giá trị cài, nhưng hình có thể nhìn không mượt bằng. Không dùng tốc độ tính theo số lần vẽ.
+1. **Đo tốc độ trong Unity.** Tăng/giảm FPS render của Editor (ví dụ trong Game view có bật VSync hay không). Tốc độ vật lý theo giây giữ gần giá trị cài, nhưng hình có thể nhìn không mượt bằng. Không dùng tốc độ tính theo số lần vẽ.
 2. **Sao chép bẫy.** Tạo prefab từ Hazard, tạo instance mới ở x=2, giữ BoxCollider2D Is Trigger và tag. Biến minh họa khó quá? Di chuyển đích sang x=5 và bẫy thứ hai ra xa để có đủ sân đáp. Lý do: phối nhịp và khoảng trống quan trọng hơn chỉ tăng số bẫy.
 3. **Giải thích đè trạng thái.** Cố ý đặt cửa và bẫy trùng, kết quả phải là thua sau khi resolve. Lời giải: `pendingHazard` được xét trước `pendingGoal`, không dựa vào thứ tự callback của engine.
 4. **Thêm HUD thật.** Lấy trạng thái ở script rồi cập nhật TextMeshPro/uGUI khi đổi trạng thái. Mã sách có `OnGUI` nhỏ để kiểm nhanh; không lấy đó làm mẫu giao diện cuối cùng cho mobile.

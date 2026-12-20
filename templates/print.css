@@ -3,8 +3,8 @@
 @page :first { margin:0; @bottom-center { content:none; } }
 html { font-size:10.2pt; }
 body.print { font-size:10.4pt; line-height:1.62; background:#fff; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-.print > .cover { width:210mm; height:296mm; aspect-ratio:auto; border-radius:0; box-shadow:0 0 0 3mm var(--son); page-break-after:always; }
-.print .cover-title { font-size:46pt; } .print .cover-sub { font-size:15pt; } .print .cover-author { font-size:16pt; }
+.print > .cover { width:210mm; height:296mm; aspect-ratio:auto; border-radius:0; box-shadow:none; page-break-after:always; }
+.print .cover-series { font-size:12pt; } .print .cover-title { font-size:46pt; } .print .cover-sub { font-size:15pt; } .print .cover-author { font-size:16pt; }
 .cover-version { font:500 10pt/1.5 var(--sans); color:var(--muc-nhat); }
 .toc { page-break-after:always; font-family:var(--sans); font-size:10pt; line-height:1.5; }
 .toc h1 { font-size:22pt; }
@@ -14,7 +14,7 @@ body.print { font-size:10.4pt; line-height:1.62; background:#fff; print-color-ad
 .chapter { page-break-before:always; }
 .opener { border-radius:3mm; margin-bottom:9mm; }
 .opener-in { padding:15mm 10mm 12mm; max-width:none; margin:0; } .opener-in > * { max-width:120mm; }
-.opener h1 { font-size:24pt; } .opener .rosette { width:105mm; right:-30mm; }
+.opener h1 { font-size:24pt; } .opener .chapter-grid { width:105mm; right:-24mm; }
 .opener-part .opener-in { padding:45mm 10mm 40mm; }
 .prose h2, .prose h3, .prose h4 { break-after:avoid; }
 .prose p { orphans:3; widows:3; }
