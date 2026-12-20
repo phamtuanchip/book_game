@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 [DefaultExecutionOrder(100)]
 public sealed class PrototypeRun : MonoBehaviour
@@ -43,7 +44,7 @@ public sealed class PrototypeRun : MonoBehaviour
     private void Update()
     {
         if (reloading) return;
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Keyboard.current?.rKey.wasPressedThisFrame == true)
         {
             Restart();
             return;

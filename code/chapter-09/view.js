@@ -54,8 +54,12 @@ function frame(now){
   while(acc>=Game.STEP&&active){
    const d=new Set([...keys.values(),...contacts.values()]);
    const events=Game.update(s,Number(d.has('right'))-Number(d.has('left')),Number(d.has('down'))-Number(d.has('up')));
-   for(const event of events) ping(event);
-   if(events.includes('win')){active=false;record=Game.best(storage(),s.ticks)??record;text('status','Đã qua sân! '+sec(s.ticks));clear();}
+   for(const event of events) {
+    ping(event);
+    if(event==='locked') text('status','Còn thiếu '+s.sparks.size+' mảnh sáng.');
+    if(event==='spark') text('status',s.sparks.size?'Còn '+s.sparks.size+' mảnh sáng.':'Đã đủ ba mảnh. Hãy đến cửa!');
+   }
+   if(events.includes('win')){active=false;record=Game.best(storage(),s.ticks,record);text('status','Đã qua sân! '+sec(s.ticks));clear();}
    acc-=Game.STEP;
   }
  } else acc=0;

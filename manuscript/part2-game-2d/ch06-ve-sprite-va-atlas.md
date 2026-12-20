@@ -26,6 +26,8 @@ Một **atlas** là ảnh lớn chứa nhiều ảnh con; khi ảnh con là các
 | Mốc neo | (12, 12) so với góc trái trên của ô | Sửa hình chữ nhật đích; không sửa vận tốc để bù ảnh |
 | Hộp chạm | Nửa cạnh 9 px, tâm bằng vị trí luật | Tách khỏi kích thước vẽ để clipping không đổi hitbox |
 
+Bản PNG trong repo là `code/chapter-09/robot.png`, xuất từ chính SVG, ba ô 24 × 24 px và giữ alpha. Dùng PNG này khi qua Unity; khi dùng sprite sheet, một ô là một dáng, không kéo cả tấm vào làm nhân vật.
+
 ## Thực hành từ file có sẵn
 
 1. Dùng trình soạn thảo chữ mở `code/chapter-09/robot.svg`. SVG là văn bản mô tả hình. Tìm `width="72"`, `height="24"` và `viewBox="0 0 72 24"`. Các nhóm tiếp theo được dịch 24 và 48 pixel. Không cần cài trình vẽ ảnh.

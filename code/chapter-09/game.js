@@ -15,7 +15,7 @@ const Game = (() => {
    if (tile==='*') sparks.set(y*rows[0].length+x,p);
   }));
   if (!start || !gate) throw Error('Thiếu S hoặc G');
-  return {rows:[...rows], player:{...start, face:1, moving:false, walk:0}, sparks, gate, total:sparks.size, ticks:0, won:false};
+  return {rows:[...rows], player:{...start, face:1, moving:false, walk:0}, sparks, gate, total:sparks.size, ticks:0, won:false, atGate:false};
  }
  function wall(s,col,row) { return !s.rows[row] || !s.rows[row][col] || s.rows[row][col] === '#'; }
  function blocked(s,x,y) {
@@ -36,16 +36,24 @@ const Game = (() => {
   const near=q=>Math.hypot(p.x-q.x,p.y-q.y) < 16;
   const events=[];
   for(const [id,gem] of s.sparks) if(near(gem)){s.sparks.delete(id);events.push('spark');}
-  if(!s.sparks.size&&near(s.gate)){s.won=true;events.push('win');}
+  const atGate=near(s.gate);
+  if(atGate&&!s.atGate){
+   if(s.sparks.size) events.push('locked');
+   else {s.won=true;events.push('win');}
+  }
+  s.atGate=atGate;
   return events;
  }
- function best(storage, next) {
-  const key='qua-san-plus-v1'; let prior=null;
+ function best(storage, next, sessionBest=null) {
+  const key='qua-san-plus-v1', valid=n=>Number.isSafeInteger(n)&&n>0;
+  let prior=valid(sessionBest)?sessionBest:null, persisted=null;
   try {
    const raw=storage.getItem(key), n=Number(raw);
-   if(raw!==null&&Number.isSafeInteger(n)&&n>0)prior=n;
-   if(Number.isSafeInteger(next)&&next>0&&(prior===null||next<prior)){prior=next;storage.setItem(key,String(next));}
+   if(raw!==null&&valid(n)) persisted=n;
   } catch {}
+  if(persisted!==null&&(prior===null||persisted<prior)) prior=persisted;
+  if(valid(next)&&(prior===null||next<prior)) prior=next;
+  if(prior!==null&&prior!==persisted) try {storage.setItem(key,String(prior));} catch {}
   return prior;
  }
  const pose=p=>p.moving?1+Math.floor((p.walk+1e-9)*8)%2:0;
